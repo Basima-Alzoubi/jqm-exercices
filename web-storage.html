@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Document</title>
+    <style>
+        #container{
+            width:250px;
+            padding:10px;
+            background-color: rgb(174, 107, 236);
+        }
+    </style>
+    
+</head>
+<body>
+    <h1>Ma Liste de courses</h1>
+    <div id="container">
+        Produit:<br>
+        <input type="text" id="pr" placeholder="Produit">
+        <br>
+        <br>
+        Quantite: <br>
+        <input type="text" id="qte" placeholder="Quantite">
+        <br>
+        <br>
+        <input type="button" value="Ajouter" onclick="ajouter()">
+        <input type="button" value="Modifier" onclick="modifier()">
+        <input type="button" value="Supprimer" onclick="supprimer()">
+    </div>
+
+    <script>
+        function ajouter(){
+            var pro=document.getElementById("pr");
+            var qte=document.getElementById("qte");
+            localStorage.setItem(pro.value,qte.value);
+            //هون لحتى بعد ما نزيد بصير فراغ بقلب الinput
+            pr.value="";
+            qte.value="";
+        }
+
+        function modifier(){
+            var prod=document.getElementById("pr");
+            var v=localStorage.getItem(prod.value);
+            var qte=document.getElementById("qte");
+            qte.value=v;
+        }
+
+        function supprimer(){
+           var prod=document.getElementById("pr");
+           var qte=document.getElementById("qte");
+           localStorage.removeItem(prod.value);
+           pr.value="";
+           qte.value="";
+        }
+    </script>
+</body>
+</html>
